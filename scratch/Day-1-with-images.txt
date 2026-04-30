@@ -1,0 +1,461 @@
+Ultrasound
+Meet the Eyes (Ultrasonic Sensor Test)
+Now that we know how to move, we need to know how to see. We will use the HC-SR04 Ultrasonic Sensor to measure how far awa0y objects are.
+
+
+[IMAGE: image15.png]
+
+
+1. How Does it "See"?
+This sensor looks like it has two little speakers, but it actually uses sound waves that are too high for human ears to hear.
+The Trigger (Speaker): Sends out a quick burst of sound.
+The Echo (Microphone): Listens for that sound to bounce off a wall and come back.By measuring exactly how many microseconds it takes for the sound to return, the Arduino can calculate exactly how far away the wall is!
+2. Wiring the Sensor
+The sensor has 4 pins. Connect them to your Nano Shield:
+VCC: Connect to the 5V row.
+GND: Connect to the G (Ground) row.
+Trig: Connect to digital Pin 8 - S.
+Echo: Connect to digital Pin 9 - S.
+
+
+[IMAGE: image18.jpg]
+
+3. The Test Code (Distance Reader)
+Upload 1_UltransonicTest.ino to your Arduino. Once uploaded, open the Serial Monitor (the magnifying glass icon in the top right of your Arduino software) to see the distance measurements live!
+Observing Distance Readings
+Place an object or your hand in front of the sensor.
+Move it closer to and farther from the sensor.
+Observe the values displayed on the Serial Monitor.
+Verify that the distance readings change accordingly as the object moves. 
+
+
+The Mini Radar 
+(Servo + Ultrasonic)
+Let's combine what we learned in Exercise 1 and Exercise 2. We will mount the sensor on top of the servo motor. The servo will sweep side-to-side, and the sensor will constantly check for obstacles. If an object gets too close, the servo will "lock on" and stop moving!
+1. The Setup
+Keep your Ultrasonic sensor plugged into Pins 8 and 9. Plug your Servo motor's signal wire into Pin 6.
+2. The Radar Code
+Uploading and Running the Program
+Open the 2_MiniRadar.ino file in the Arduino IDE.
+Upload the program to your Arduino board.
+Once uploaded, observe how the Arduino controls and manages two components simultaneously.
+Next Steps: Integrating Vision and Movement
+Fantastic! You now have a working 'eye' (Ultrasonic Sensor) and a 'neck' (Servo Motor) that can scan for obstacles. These two components are crucial, and you have mastered them individually and together.
+
+The Sentry Alarm
+(Servo + Ultrasonic + Buzzer)
+Enhancing the Mini Radar System
+ Let’s take our Mini Radar to the next level by adding a buzzer for sound alerts!
+The servo motor will continue to sweep from side to side, while the ultrasonic sensor continuously detects nearby objects. When an object comes too close, the system will respond instantly:
+The servo will stop and lock onto the detected object.
+The buzzer will activate and sound a loud alarm.
+The alarm will continue until the object moves away to a safe distance.
+1. The Setup
+Ultrasonic Sensor Connections
+Keep the ultrasonic sensor connected as it is:
+Trig pin → Pin 8 (Signal / S)
+Echo pin → Pin 9 (Signal / S)
+Servo Motor Connection
+Ensure the servo motor’s signal wire is connected to Pin 6.
+Buzzer Connection
+Connect the longer leg (positive) of the buzzer to Pin 13 (Signal / S).
+Connect the shorter leg (negative) to a GND (Ground) pin on the Arduino.
+2. The Sentry Code
+Upload the 3_ServoUSBuzzer.ino code and watch how the Arduino now manages three different components at once: moving the motor, reading the sensor, and triggering the alarm.
+Fantastic! You have just built an automated security system. You now have a working 'eye' (Ultrasonic Sensor), a 'neck' (Servo Motor), and a 'voice' (Buzzer). By combining inputs (sensors) with multiple outputs (movement and sound), you are writing code that makes complex, real-world decisions!
+
+Bluetooth
+Wireless Control (Bluetooth & Servos)
+What is Bluetooth ? Bluetooth is a low-power, short-range wireless communication technology used to connect and exchange data between two or more electronic devices.
+It is widely used in various applications such as wireless headphones, smartphones, speakers, and other smart devices.
+
+Why is it needed for Otto?
+In this session, you will set up the HC-05 Bluetooth module and connect it to a mobile or web app. You will learn how to control a servo motor wirelessly.
+This is the basic setup needed to make Otto walk using your phone.
+
+
+[IMAGE: image11.png]
+
+
+
+
+
+
+
+
+
+
+
+
+Part 1: Naming Your Bluetooth Module (Attention Mode)
+Before we can connect, we need to give the Bluetooth module a custom name and password. To do this, we put the module into a configuration state called "AT Mode."
+Step 1: Wiring and Entering AT (Attention) Mode
+Turn off Nano by removing data cable before connecting the Bluetooth Module pins to Nano.
+
+[IMAGE: image22.png]
+
+
+
+[IMAGE: image18.jpg]
+
+Connect the necessary pins:
+Bluetooth Pin
+Arduino Nano Pin
+Jumper Wire Color
+Note
+5V
+Pin 11-V (5V)
+RED
+N/A
+GND
+Pin 11-G (GND)
+(Not specified)
+N/A
+TX
+Pin 11 (S)
+(Not specified)
+0N/A
+RX
+Pin 12 (S)
+(Not specified)
+No need to use the state (S) pin of the bluetooth module.
+EN
+3V3 
+(Nano I/O Shield)
+BLUE
+Last corner.
+Connect your nano to your pc.
+The Bluetooth module will be blinking faster 
+ 
+Entering Bluetooth Module AT Mode using button press
+
+[IMAGE: image16.png]
+
+
+Disconnect the power supply.
+Remove the red jumper wire from the 5V pin of the Bluetooth module.
+Press and hold the button on the module.
+While holding the button, press and hold the RESET/EN button.
+Reconnect the 5V power while still holding the button.
+Release the button after the module powers on.
+Expected Result:
+The LED on the Bluetooth module will blink slowly (about once every 2 seconds).
+This means the module is now in AT Mode
+Step 2: The AT Mode Code
+Upload the 4_Bluetooth_AT_Mode.ino file to your Arduino nano.
+Step 3: Sending the Commands
+In the Arduino IDE, go to Tools -> Arduino Serial Monitor.
+Set the baud rate at the bottom right to 9600 and select 'Both NL & CR'.
+
+[IMAGE: image17.png]
+
+Set Name
+To rename the device:
+Type the command: AT+NAME=YourName
+Example: AT+NAME=OTTO101 (Ensure "OTTO" is included in the new name).
+Press Enter.
+Wait for the OK response.
+Set Password
+Type: AT+PSWD="1234" → Press Enter → Wait for OK
+Check Name
+Type: AT+NAME → Press Enter
+Response: +NAME:YourName
+Check Password
+Type: AT+PSWD → Press Enter
+Response: +PSWD:1234
+
+Part 2: Switch to Operating Mode & Pair Bluetooth
+Exit AT Mode
+Unplug the Arduino from power.
+Remove the wire connecting the EN pin to 3.3V.
+Plug the Arduino back in.
+The HC-05 LED will blink rapidly (Pairing Mode).Important: Keep TX and RX wires on Pins 11 and 12 (no need to change them).
+Pair with Computer
+Open your computer’s Bluetooth > Go to Settings.
+Click “Add Device”.
+Select your module name (e.g., OttoRobot).
+Enter the password you set (e.g., 9876).
+
+[IMAGE: image19.png]
+
+
+[IMAGE: image13.png]
+
+
+
+[IMAGE: image21.png]
+
+
+
+[IMAGE: image23.png]
+
+Enter the pin that you have set earlier when the bluetooth is in AT Mode.
+After the pairing is completed you can control it from the web.
+Quick Note: Buzzer Connection (Pin 13)
+Positive (+) pin → Connect to Signal (S)  13 pin  on Arduino
+Negative (–) pin → Connect to GND pin
+Part 4: Upload the code in nano
+Upload the code named 5_bluetooth_servo_buzzer.ino to your Nano.
+Part 5: Teleoperate through a web page
+To control the servo and buzzer, we will use a custom web dashboard.
+Download the file given named 6_bluetooth.html.
+Open it and you will see an interface in your browser.
+Part 6: Testing the Connection
+
+[IMAGE: image14.png]
+
+Using the Web Controller
+Click “Select Robot” (or “Discover Your Robot”) on the web page.
+In the popup, choose your paired Bluetooth device.
+The webpage should show the otto controller page with Terminal to type text in them where u can send the commands and control the sensors.
+Send Commands
+Find the Manual Command box.
+Type M → Click Send → The servo will wave.
+Type B → Click Send → The buzzer will make a sound.
+
+Pro-Tips & Prerequisites
+Pro-Tips & Prerequisites: Read Before You Build!
+Building a robot is 50% assembly and 50% troubleshooting. Keep these golden rules in mind to ensure a smooth build and avoid damaging your kit—especially when working with the tight tolerances of an Otto chassis.
+⚙️ Hardware Rules (The Physical Build)
+Be Gentle with Screws (Do Not Overtighten!): You are screwing metal into 3D-printed plastic. If you apply too much pressure, you will strip the plastic threads, the screw will fall out, and the part will be ruined. Turn the screwdriver until it feels snug, then stop. Note: We do not have spare plastic parts to replace broken ones!
+The "Tricky Screw": Securing the feet requires inserting a screw through a tight angle in the plastic. Take your time, keep the screwdriver straight, and don't apply too much pressure or you will strip the plastic threads.
+Double-Check Servo Wires: The most common mistake is plugging the motors in backward. Always check the colors on the Nano Shield:
+Brown/Black wire goes to G (Ground).
+Red wire goes to V (Voltage/5V).
+Orange/Yellow wire goes to S (Signal).
+Sensor Quirks are Normal: The Ultrasonic sensor uses sound waves to "see". Because sound bounces strangely off angled surfaces or soft materials, the distance readings might occasionally fluctuate or jump. Test it thoroughly, but don't panic if it gives a weird number once in a while.
+⚖️ Assembly & Testing Workflow
+The "Good Enough" Calibration Rule: When centering your servos and attaching the legs/arms, aim for visual perfection. However, 3D prints aren't perfectly symmetrical. If Otto walks forward properly and waves his arms without hitting his own body, your calibration is successful! You do not need to obsess over a 1-degree tilt.
+The Calibration Loop: STOP BUILDING! Do not attach the arms or seal the head yet. You must test if the lower body is assembled correctly and balanced first.
+The Reset Rule: If Otto falls over or walks sideways, stop immediately. Unscrew the legs, run the 90-degree calibration code again, and reattach the parts perfectly straight.
+💻 Software Rules (Coding & Uploading)
+Select the Right Board & Port: If your code refuses to upload, go to the Tools menu in your Arduino IDE. Make sure the Board is set to "Arduino Nano" and you have selected the correct COM Port your robot is plugged into.
+The Golden Upload Rule: Always remember to temporarily unplug the RX and TX wires on Pins 0 and 1 when uploading new code to your Arduino!
+Syntax Errors: A single missing semicolon (;) or a misspelled word will cause the whole code to fail. Read the red error text at the bottom of the screen—it usually tells you exactly which line of code has the mistake!
+Missing Libraries: If the code throws an error saying No such file or directory, it means you forgot to install a required library.
+Copying Code: To easily copy the code snippets provided in this document, simply triple-click anywhere inside the code block to select all the text at once, then copy and paste it directly into your Arduino IDE.
+📚 Required Software Libraries Before writing any code, you must ensure your Arduino IDE has the right "dictionaries" installed to understand the commands.
+1. Built-In Libraries (No installation needed) These come pre-installed with the Arduino software. You just need to include them at the top of your code.
+<Servo.h>: Controls the precise angles of the motors.
+<SoftwareSerial.h>: Allows us to use Pins 11 & 12 for Bluetooth communication.
+2. Downloadable Libraries (Must be installed) You need to add this library manually to make Otto walk and dance easily.
+Otto.h (The Otto DIY Library) : How to install: Open the Arduino IDE. Go to Sketch -> Include Library -> Manage Libraries. Type "Otto DIY" into the search bar. Find the library created by OttoDIY, camilo  and click Install.
+In the Arduino IDE when u upload the code and if that is not uploading the problems might be these 
+First check with the processor some might be old bootloader and some might be regular atmega38
+Sometimes when we upload the errors occurs serial monitor might be one of the reason so close the 
+Otto Assembly - Part 1
+Assembly Part 1
+Building the Robot
+In this session, you will build the robot from scratch.
+Important Rule:
+Always test before building.
+If you rush and make a mistake, you may need to take the robot apart to fix it.
+Instructions:
+Follow each step in order.
+Take your time and work carefully.
+Phase 1: The Golden Rule - Calibration
+Important: Center the Servos (Calibration) Before Building
+Servo motors move from 0° to 180°.
+Set each servo to 90° (center position) before assembly.
+If not centered, Otto may walk unevenly or fall.
+Servo Setup Steps
+Connect all 6 servos to the Nano Shield (Pins 2–7).
+Open and upload the 7_calibration.ino   file.
+Make sure all servos move to the center (90°) position.
+Remove the servos from the IO shield and attach them to the 3D-printed parts one by one.
+
+
+Phase 2: Upper Body - Adding the Arms
+
+
+[IMAGE: image5.png]
+
+Installing Torso Extension (Arms) Servos
+Take two servos (Pins 6 and 7).
+Upload the 7_calibration.ino file to center them (90°).
+Install the servos securely into the torso extension block (middle section).
+
+[IMAGE: image3.png]
+
+
+Attaching and Testing the Arms
+Attach the 3D-printed arms to the sides using screws.
+Connect the servos:
+Left arm → Pin 6
+Right arm → Pin 7
+Upload the 8_ArmsTest.ino file to the Nano.
+Observe the movement:
+Arms move up → center → down.
+Phase 3: Lower Body Core Construction
+Step 1: Torso & Leg Servos
+Take the two servos connected to Pins 2 and 3.
+These servos will act as Otto’s hips (leg movement)
+
+[IMAGE: image9.png]
+
+Important Modification
+Take the white plastic servo horns (cross-shaped  pieces).
+Use wire cutters to trim the edges.
+Make sure they fit properly into the slots in the 3D-printed torso block.(Already Done not needed for now…)
+
+
+[IMAGE: image8.png]
+
+Push the servos down into the torso. Using the provided screws (x4), secure the trimmed white horns into place.
+Check if ur nano has 7_calibration.ino before u fix the legs into torso.
+When it has been calibrated make u keep the legs in straight position
+
+[IMAGE: image7.png]
+
+
+Step 2: The Feet
+Take the two servos connected to Pins 4 and 5.
+
+[IMAGE: image4.png]
+
+Push one servo into each 3D-printed foot piece.
+
+[IMAGE: image10.png]
+
+Wire Routing: Ensure the wires are routed neatly through the designated grooves in the plastic. If a wire gets pinched between plastic parts, it will cut the connection!
+Gentle Verification: Check the rotation gently. The servo should have room to go 90 degrees left and right.
+ ⚠ Do NOT force it! If it feels stuck, stop and check your alignment.
+
+Phase 4: Leg Assembly & The Tricky Screw (10 Minutes)
+
+[IMAGE: image6.png]
+
+Attaching Legs and Feet
+Attach the 3D-printed leg pieces to the torso servos.
+Attach the feet to the bottom of the leg pieces.
+Important Tip (Tricky Screw):
+Insert the screw carefully at an angle.
+Keep the screwdriver straight.
+Do not apply too much pressure to avoid damaging the plastic.
+Route the 4 servo wires through the body.
+Connect them to the Nano Shield:
+Legs → Pins 2, 3
+Feet → Pins 4, 5
+Phase 5: Important Checkpoint
+🛑 Stop building. Test the robot now!
+Checkpoint 1: Walk Test
+Upload 9_Walk.ino to the Nano.
+Observe how Otto walks.
+If Otto walks smoothly:
+✅ Good! Move to the next checkpoint.
+If Otto falls or walks sideways:
+🛑 Stop immediately.
+Unscrew the legs.
+Run the 90° calibration code again.
+Reattach the parts straight and properly aligned.
+Phase 6: Attach the Arms to your torso
+Upload the "10_Arms_Legs.ino" file to verify the movements of the feet, legs, and arms.
+Otto Assembly - Part 2
+Final Integration & Smart Control
+We have reached the final stage! Your robot has a body, legs, and arms. Now, we need to install its senses into the head and upload the master "Brain" code that allows it to listen to wireless commands from a web page.
+Step 1: Adding Vision & Voice 
+(Ultrasonic Sensor & Buzzer)
+Before we seal the head, let's give Otto his eyes and his voice so he can react to the world and beep when he receives a command.
+
+[IMAGE: image2.png]
+
+Vision (HC-SR04 Ultrasonic Sensor)
+Installing the Ultrasonic Sensor
+Push the ultrasonic sensor into the eye holes on the robot’s head.
+Connections:
+VCC → 5V
+GND → GND
+Trig → Pin 8 (S)
+Echo → Pin 9 (S)
+How It Works (Simple) 
+The sensor sends out a sound wave.
+The wave hits an object and comes back.
+The Arduino measures the time taken.
+Using this, it calculates the distance to the object.
+
+[IMAGE: image12.png]
+Voice (Piezo Buzzer)
+
+[IMAGE: image1.png]
+
+Installing the Buzzer (Voice)
+Connect the buzzer so Otto can make sounds:
+Positive leg (+) → Pin 13 (S)
+Negative leg (–) → GND (G) on Pin 13
+How It Works (Simple) 
+The buzzer has a small crystal inside.
+When electricity is applied, it vibrates.
+These vibrations create sound.
+Faster vibrations = higher-pitched sound.
+Now Otto can not only move and sense—but also “speak” with sound!
+Step 2: Teleoperation of Otto Robot
+Bluetooth Setup & Master Code
+Now that the robot is fully built:
+Connect the HC-05 Bluetooth module
+Upload the main code to control Otto using commands like ‘F’ or ‘B’
+Bluetooth Wiring
+TX → Pin 11 (S)
+RX → Pin 12 (S)
+VCC (5V) → 5V (V)
+GND → GND (G)
+Pro Tip 💡
+We use Pins 11 and 12 instead of Pins 0 and 1.
+This lets you upload code without disconnecting Bluetooth.
+How It Works (Simple) 
+Bluetooth sends data using radio signals.
+The HC-05 receives the signal and converts it into data for Arduino.
+TX (Transmit) = sends data
+RX (Receive) = receives data
+TX of the module connects to RX of Arduino (like mouth → ear).
+Now Otto can receive commands wirelessly—this is where it truly comes alive!
+The Master Web Control Code
+Grab the 11_Teleoperator.ino file from the drive link and flash that code onto the nano.
+Step 3: Launching the Web Control Panel
+Your robot is ready—now it’s time to control it! 
+1. Open the Web App
+Open bluetooth.html
+Connect to your Bluetooth device
+Send commands to control Otto
+2. Why Use Bluetooth? 
+The USB cable is only for uploading code and power.
+Otto needs to move freely, so wires will get in the way.
+Bluetooth lets you control Otto wirelessly—no cables needed!
+3. Connect to Your Robot
+Click “Connect Bluetooth” on the web page.
+A popup will show nearby devices.
+Select your robot’s name (e.g., OttoRobot).
+Click Pair/Connect.
+Result:
+The HC-05 light will change (solid or slow blink).
+This means the connection is successful.
+Now you can control Otto wirelessly—time to make it walk and dance! 
+Step 4: Drive the Robot (Commands)
+When you send a letter from the web app, the robot performs an action.
+Action Commands
+F → Move Forward
+Walks forward
+Beep: 800Hz
+B → Move Backward
+Walks backward slowly
+Beep: 600Hz
+L → Turn Left
+Turns left
+Beep: 500Hz
+R → Turn Right
+Turns right
+Beep: 500Hz
+D → Dance Mode
+Performs a dance
+Beep: 1200Hz
+M → March Mode
+Walks and moves arms
+Beep: 1000Hz
+A → Avoidance Mode
+Walks automatically
+Stops if obstacle is close
+Beep: 1500Hz
+S → Stop
+Stops all movement
+Resets to default position (90°)
+Congratulations! You have successfully built and programmed your own smart robot!
+

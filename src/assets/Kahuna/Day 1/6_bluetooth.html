@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Otto Control Center | HC-05</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --glow-color: rgba(14, 165, 233, 0.5);
+        }
+
+        * {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+            background-attachment: fixed;
+            color: #f8fafc;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .glass-effect {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .control-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .control-btn:active {
+            transform: scale(0.95);
+        }
+
+        .glow-cyan {
+            box-shadow: 0 0 20px rgba(14, 165, 233, 0.2);
+        }
+
+        .glow-emerald {
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+        }
+
+        .glow-rose {
+            box-shadow: 0 0 20px rgba(244, 63, 94, 0.2);
+        }
+
+        .glow-violet {
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.2);
+        }
+
+        .terminal-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .terminal-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .terminal-scroll::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+        }
+
+        @keyframes pulse-border {
+            0% {
+                border-color: rgba(14, 165, 233, 0.2);
+            }
+
+            50% {
+                border-color: rgba(14, 165, 233, 0.6);
+            }
+
+            100% {
+                border-color: rgba(14, 165, 233, 0.2);
+            }
+        }
+
+        .active-glow {
+            animation: pulse-border 2s infinite;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen">
+
+    <!-- Global Layout Container -->
+    <div class="max-w-[1600px] mx-auto min-h-screen flex flex-col">
+
+        <!-- Top Navigation / Status -->
+        <nav id="top-nav"
+            class="hidden px-8 py-4 flex items-center justify-between border-b border-white/10 bg-slate-950/80 backdrop-blur-md">
+            <div class="flex items-center gap-6">
+                <div class="flex items-center gap-3">
+                    <div>
+                        <h1 class="text-sm font-black tracking-tight outfit" id="project-display-name">Otto Controller
+                        </h1>
+                        <p class="text-[10px] text-slate-500 uppercase tracking-widest font-black"
+                            id="project-display-id"></p>
+                    </div>
+                </div>
+                <div class="h-8 w-px bg-white/10 hidden md:block"></div>
+                <div class="hidden md:flex items-center gap-4">
+                    <div id="conn-status-dot" class="w-2.5 h-2.5 rounded-full bg-slate-500"></div>
+                    <span id="conn-status-text"
+                        class="text-xs font-black text-slate-400 uppercase tracking-widest">Offline</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <button onclick="disconnectAndReset()"
+                    class="flex items-center gap-2 text-xs font-black text-slate-400 hover:text-white transition-colors bg-white/5 px-4 py-2 rounded-xl border border-white/5">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                    Exit
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Workspace -->
+        <main class="flex-grow flex items-center justify-center p-6 md:p-12">
+
+            <!-- Connection State -->
+            <div id="connect-screen" class="max-w-xl w-full text-center space-y-10 py-12">
+                <div id="select-state" class="space-y-10">
+                    <div class="relative inline-block">
+                        <div class="absolute inset-0 bg-sky-500 blur-[80px] opacity-20 rounded-full"></div>
+                        <div
+                            class="relative w-28 h-28 mx-auto rounded-3xl bg-slate-900 border border-white/10 flex items-center justify-center shadow-2xl">
+                            <i data-lucide="bluetooth" class="w-14 h-14 text-sky-400"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <h2 class="text-4xl md:text-5xl font-black mb-4 outfit">Connect <span
+                                class="text-sky-400">Otto</span></h2>
+                        <p class="text-slate-400 leading-relaxed text-lg max-w-sm mx-auto font-medium">
+                            Discover and Connect to your Otto Robot (Bluetooth Name) from the list.
+                        </p>
+                    </div>
+                    <button id="selectBtn"
+                        class="group px-10 py-5 bg-sky-500 hover:bg-sky-400 text-slate-950 font-black rounded-2xl transition-all shadow-xl shadow-sky-500/20 active:scale-95 flex items-center gap-3 mx-auto uppercase tracking-widest">
+                        <i data-lucide="search" class="w-6 h-6"></i>
+                        Discover your Robot
+                    </button>
+                </div>
+
+                <div id="connecting-state" class="hidden space-y-10">
+                    <div class="flex flex-col items-center">
+                        <div
+                            class="w-20 h-20 border-4 border-sky-500/20 border-t-sky-500 rounded-full animate-spin mb-8">
+                        </div>
+                        <h2 class="text-3xl font-black text-white outfit uppercase tracking-widest animate-pulse">
+                            Connecting...</h2>
+                        <p class="text-slate-500 mt-4 font-bold uppercase tracking-tighter">Establishing Serial
+                            Communication Link...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard State -->
+            <div id="control-screen" class="hidden w-full space-y-8">
+
+                <!-- Command & Telemetry Container -->
+                <div class="max-w-4xl mx-auto w-full space-y-8">
+
+                    <!-- Manual Command Input (Terminal Input) -->
+                    <div class="glass-effect rounded-[2rem] p-8 border-white/5">
+                        <div class="flex items-center gap-3 mb-6">
+                            <i data-lucide="terminal" class="w-5 h-5 text-sky-400"></i>
+                            <h3 class="text-xs font-black uppercase tracking-[0.2em] text-slate-400">Manual Command</h3>
+                        </div>
+                        <div class="flex gap-4">
+                            <input type="text" id="custom-command-input" placeholder="Type command..."
+                                class="flex-grow bg-slate-900 border border-white/10 rounded-2xl px-6 py-4 mono text-sm font-bold text-white focus:outline-none focus:border-sky-500">
+                            <button onclick="sendCustomCommand()"
+                                class="px-10 py-4 bg-sky-500 hover:bg-sky-400 text-slate-950 font-black rounded-2xl uppercase tracking-widest transition-all shadow-lg active:scale-95">
+                                Send
+                            </button>
+                        </div>
+                    </div>
+
+
+                    <!-- Telemetry Terminal (Live Feed) -->
+                    <div class="glass-effect rounded-[2rem] p-8 border-white/5">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="flex items-center gap-3">
+                                <div class="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-[0_0_10px_#10b981]"></div>
+                                <h3 class="text-xs font-black uppercase tracking-[0.2em] text-emerald-400">Live
+                                    Telemetry</h3>
+                            </div>
+                            <div class="text-[10px] shadow-inner font-bold text-slate-500 tracking-widest uppercase">
+                                9600 Baud</div>
+                        </div>
+                        <div id="terminal"
+                            class="bg-slate-950/50 rounded-2xl border border-white/5 p-6 mono text-xs text-emerald-400/90 leading-loose overflow-y-auto terminal-scroll h-[300px]">
+                            <div class="text-slate-600">// System active. Awaiting data...</div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+        <footer class="px-12 py-6 text-center text-[10px] text-slate-600 mono font-black uppercase tracking-[0.4em]">
+            v1.0
+        </footer>
+    </div>
+
+
+    <script>
+        let port;
+        let writer;
+        let customCommandsArray = [];
+        let commandQueue = [];
+        let isProcessingQueue = false;
+
+        // Initial App setup
+        (function initApp() {
+            lucide.createIcons();
+
+            const saved = localStorage.getItem('selectedProject');
+            if (saved) {
+                try {
+                    const project = JSON.parse(saved);
+                    document.getElementById('project-display-name').textContent = project.title;
+                    document.getElementById('project-display-id').textContent = `System Module: ${project.prjid}`;
+                } catch (e) {
+                    console.error('Context load failure', e);
+                }
+            }
+        })();
+
+        // 1. Connection Logic
+        document.getElementById('selectBtn').addEventListener('click', async () => {
+            const selectState = document.getElementById('select-state');
+            const connectingState = document.getElementById('connecting-state');
+
+            try {
+                // Step 1: Request User to Select Port
+                port = await navigator.serial.requestPort();
+
+                // Step 2: Show Connecting Loader
+                selectState.classList.add('hidden');
+                connectingState.classList.remove('hidden');
+
+                // Small delay for visual feedback if port opening is too fast
+                await new Promise(resolve => setTimeout(resolve, 1000));
+
+                // Step 3: Open the Connection
+                await port.open({ baudRate: 9600 });
+
+                // UI Transition to Dashboard
+                document.getElementById('connect-screen').classList.add('hidden');
+                document.getElementById('control-screen').classList.remove('hidden');
+                document.getElementById('top-nav').classList.replace('hidden', 'flex');
+
+                const dot = document.getElementById('conn-status-dot');
+                const text = document.getElementById('conn-status-text');
+                dot.classList.replace('bg-slate-500', 'bg-emerald-500');
+                dot.classList.add('animate-pulse');
+                text.textContent = 'Operational';
+                text.classList.replace('text-slate-400', 'text-emerald-400');
+
+                startReading();
+                lucide.createIcons();
+            } catch (err) {
+                console.error("Connection failed:", err);
+                // Reset to Select State on error or cancellation
+                selectState.classList.remove('hidden');
+                connectingState.classList.add('hidden');
+
+                if (err.name !== 'NotFoundError' && err.name !== 'SecurityError') {
+                    alert("Connection failed. Ensure Bluetooth is active and HC-05 is paired.");
+                }
+            }
+        });
+
+        // 2. Telemetry Reader
+        async function startReading() {
+            while (port.readable) {
+                const reader = port.readable.getReader();
+                const terminal = document.getElementById('terminal');
+                try {
+                    while (true) {
+                        const { value, done } = await reader.read();
+                        if (done) break;
+                        const text = new TextDecoder().decode(value);
+
+                        // Formatted terminal insert
+                        const span = document.createElement('div');
+                        span.className = 'mb-1';
+                        span.innerHTML = `<span class="text-slate-500 text-[10px] mr-2">[${new Date().toLocaleTimeString([], { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' })}]</span> ${text}`;
+                        terminal.appendChild(span);
+
+                        terminal.scrollTop = terminal.scrollHeight;
+                    }
+                } catch (err) {
+                    console.error("Reader error:", err);
+                } finally {
+                    reader.releaseLock();
+                }
+            }
+        }
+
+        // 3. Command Transmitter
+        async function sendCommand(cmd, isCustom = false) {
+            if (!port || !port.writable) {
+                logToTerminal(`<span class="text-rose-500">// ERROR: No writable channel detected.</span>`);
+                return;
+            }
+
+            commandQueue.push({ cmd, isCustom });
+            if (!isProcessingQueue) {
+                processQueue();
+            }
+        }
+
+        async function processQueue() {
+            if (isProcessingQueue || commandQueue.length === 0) return;
+            isProcessingQueue = true;
+
+            const encoder = new TextEncoder();
+
+            while (commandQueue.length > 0) {
+                const { cmd, isCustom } = commandQueue.shift();
+
+                try {
+                    const tempWriter = port.writable.getWriter();
+                    await tempWriter.write(encoder.encode(cmd));
+                    tempWriter.releaseLock();
+
+                    logToTerminal(`<span class="text-sky-400 opacity-60">>> TRANSMITTED: [${cmd}]</span>`);
+
+                    if (isCustom) {
+                        // Custom command sent successfully
+                    }
+
+                    // Small delay to prevent saturation
+                    await new Promise(r => setTimeout(r, 50));
+                } catch (err) {
+                    console.error("Transmission error:", err);
+                    logToTerminal(`<span class="text-rose-500">// FAULT: Transmission failed for [${cmd}].</span>`);
+                }
+            }
+
+            isProcessingQueue = false;
+        }
+
+        async function sendCustomCommand() {
+            const input = document.getElementById('custom-command-input');
+            const cmd = input.value.trim();
+            if (!cmd) return;
+
+            await sendCommand(cmd, true);
+            input.value = '';
+            input.focus();
+        }
+
+        function logToTerminal(html) {
+            const terminal = document.getElementById('terminal');
+            const div = document.createElement('div');
+            div.className = 'my-1';
+            div.innerHTML = html;
+            terminal.appendChild(div);
+            terminal.scrollTop = terminal.scrollHeight;
+        }
+
+
+        // Input listener
+        document.getElementById('custom-command-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendCustomCommand();
+        });
+
+        // Reset and Disconnect logic
+        async function disconnectAndReset() {
+            if (port) {
+                try {
+                    // Refresh is the most reliable way to reset Serial states in browser
+                    location.reload();
+                } catch (e) {
+                    console.error("Reset error:", e);
+                    location.reload();
+                }
+            } else {
+                location.reload();
+            }
+        }
+
+    </script>
+</body>
+
+</html>
