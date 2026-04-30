@@ -12,19 +12,19 @@ export const curriculum = {
 
 ## 1. Install Arduino IDE
 * Download the latest Arduino IDE (Version 2.x) from [arduino.cc/en/software](https://www.arduino.cc/en/software)
-![Arduino IDE Download](/src/assets/Kahuna/Orientation/images/image12.png)
+![Arduino IDE Download](/assets/Kahuna/Orientation/images/image12.png)
 * Run the downloaded installer.
 * **Important:** Click "Accept" or "Install" for **all** USB driver prompts that appear during setup.
-* **Follow the steps shown in the video:** [Download Installation Video](/src/assets/Kahuna/Orientation/installation%20process.mp4)
+* **Follow the steps shown in the video:** [Download Installation Video](/assets/Kahuna/Orientation/installation%20process.mp4)
 
 ---
 
 ## 2. Install Required Libraries
 * Click on **Library**, as shown in the image below.
-![Library Manager](/src/assets/Kahuna/Orientation/images/image10.png)
+![Library Manager](/assets/Kahuna/Orientation/images/image10.png)
 
 * Install the following libraries by searching for them one at a time:
-![Search Library](/src/assets/Kahuna/Orientation/images/image8.png)
+![Search Library](/assets/Kahuna/Orientation/images/image8.png)
 
 1. **OttoDIYLib**: Controls your robot.
 2. Similarly search these below libraries:
@@ -42,7 +42,7 @@ export const curriculum = {
    \`https://dl.espressif.com/dl/package_esp32_index.json\`
 5. Click **OK**.
 6. Now we need to install boards for esp32 cam. Follow this image and install **esp32 by Espressif Systems**.
-![ESP32 Install](/src/assets/Kahuna/Orientation/images/image11.png)
+![ESP32 Install](/assets/Kahuna/Orientation/images/image11.png)
 
 ---
 
@@ -51,7 +51,7 @@ To complete the setup, download the OttoDIY calibration zip file from this GitHu
 
 After downloading, unzip the file and get ready we’ll fire up the calibration tool together at the resort for some hands-on robot!
 
-![OttoDIY Calibration](/src/assets/Kahuna/Orientation/images/git-calibirate.png)
+![OttoDIY Calibration](/assets/Kahuna/Orientation/images/git-calibirate.png)
 `
           },
           {
@@ -61,23 +61,23 @@ After downloading, unzip the file and get ready we’ll fire up the calibration 
 
 ## 1. The Arduino Nano (The Brain)
 The Arduino Nano is a tiny, programmable computer that acts as the control center for your robot.
-![Arduino Nano Front/Back](/src/assets/Kahuna/Orientation/images/image5.png)
+![Arduino Nano Front/Back](/assets/Kahuna/Orientation/images/image5.png)
 
 * **Its Job:** It stores the code you write on your laptop. When the robot is turned on, the Nano reads this code step-by-step and sends out electrical signals to command the motors and sensors.
 * **The USB Port:** Think of this as the communication link. You will plug a cable in here to "upload" your instructions from your computer straight into the Nano's memory.
 * **The Pins:** These are the small metal legs sticking out of the bottom. They act like the brain's nerves, allowing it to send and receive signals from the rest of the robot.
 * **Digital & Analog:** The Nano uses two main types of pins (analog and digital) which connect directly to the expansion shield to help wire the whole system together.
-![Nano Pins Diagram](/src/assets/Kahuna/Orientation/images/image1.png)
+![Nano Pins Diagram](/assets/Kahuna/Orientation/images/image1.png)
 
 ---
 
 ## 2. Expansion Shield (The Docking Station)
 While the Nano's "brain" is smart, it has a physical limit: it's incredibly difficult to wire 6 motors and multiple sensors directly to those tiny metal legs all at once. That’s where the Expansion Shield comes to the rescue!
-![Expansion Shield](/src/assets/Kahuna/Orientation/images/image9.png)
+![Expansion Shield](/assets/Kahuna/Orientation/images/image9.png)
 
 * **The Problem Solver:** Think of the shield like a specialized power strip for your robot. You plug the Nano directly into the center, and the shield organizes all those complicated pins into neat, easy-to-use rows.
 * **The V-G-S Magic:** Look closely at the pins on the shield. You will see they are arranged in columns of three. This is the **V-G-S** system, and it makes wiring a breeze:
-![VGS System](/src/assets/Kahuna/Orientation/images/image3.png)
+![VGS System](/assets/Kahuna/Orientation/images/image3.png)
    * **V (Voltage):** Provides the power. *(Usually the **Red** wire)*
    * **G (Ground):** The negative power line that completes the circuit. *(Usually the **Brown or Black** wire)*
    * **S (Signal):** The data line! This wire carries the actual instructions from your code to the motor or sensor. *(Usually the **Yellow or Orange** wire)*
@@ -88,7 +88,7 @@ Let's put the brain and the nervous system together.
 2. Look at the pins on the bottom of the Nano and the socket holes in the center of the Shield.
 3. **CRITICAL:** Make sure the USB port of the Arduino Nano is facing the correct direction (usually matching the printed outline or the outer edge of the shield).
 4. Gently but firmly press the Nano down into the shield until it is fully seated. **Do not bend the metal legs!**
-![Nano Shield Assembly](/src/assets/Kahuna/Orientation/images/image4.png)
+![Nano Shield Assembly](/assets/Kahuna/Orientation/images/image4.png)
 
 ---
 
@@ -96,15 +96,15 @@ Let's put the brain and the nervous system together.
 1. Open the Arduino IDE.
 2. Go to **Tools > Board > Arduino AVR Boards > Arduino Nano**.
 3. Go to **Tools > Processor > ATmega328P (Old Bootloader)**.
-![Board Selection Menu](/src/assets/Kahuna/Orientation/images/image13.gif)
+![Board Selection Menu](/assets/Kahuna/Orientation/images/image13.gif)
 **Note:** *If uploads fail later, switch this to standard ATmega328P.*
 
 ---
 
 ## 4. Servo Motor
-![Servo Motor](/src/assets/Kahuna/Orientation/images/image6.png)
-![Servo Internal/Wiring](/src/assets/Kahuna/Orientation/images/image2.png)
-![Servo Wiring Detail](/src/assets/Kahuna/Orientation/images/image7.png)
+![Servo Motor](/assets/Kahuna/Orientation/images/image6.png)
+![Servo Internal/Wiring](/assets/Kahuna/Orientation/images/image2.png)
+![Servo Wiring Detail](/assets/Kahuna/Orientation/images/image7.png)
 
 * **Function:** Servos are the "joints" of the robot. Unlike regular motors that spin endlessly, servos move to precise angles (usually 0° to 180°).
 * **Rule 1:** Never rotate the servo arms forcefully by hand, as it strips the internal gears.
@@ -114,7 +114,7 @@ Let's put the brain and the nervous system together.
 
 ## 5. First Test: Upload Code in NANO
 1. Connect the Arduino Nano to the computer using the USB cable.
-2. See the video for detailed information. [Download Code Upload Video](/src/assets/Kahuna/Orientation/code_upload.mp4) 
+2. See the video for detailed information. [Download Code Upload Video](/assets/Kahuna/Orientation/code_upload.mp4) 
 3. Upload the code named as **sweeptest.ino** in the IDE.
 4. See the video to run the code into nano from arduino IDE ports checking and uploading.
 5. Go to **Tools > Port** and select the active COM port (check for **USB** at last of **COM**).
@@ -155,7 +155,7 @@ void loop() {
 
 Now that we know how to move, we need to know how to "see". We will use the HC-SR04 Ultrasonic Sensor to measure how far away objects are.
 
-![Ultrasonic Sensor](/src/assets/Kahuna/Day%201/images/image15.png)
+![Ultrasonic Sensor](/assets/Kahuna/Day%201/images/image15.png)
 
 ### 1. How Does it "See"?
 This sensor looks like it has two little speakers, but it actually uses sound waves that are too high for human ears to hear (ultrasound).
@@ -173,7 +173,7 @@ Connect the 4 pins to your Nano Shield. We use the **V-G-S** rows for easy conne
 * **Trig:** Connect to digital Pin 8 - S.
 * **Echo:** Connect to digital Pin 9 - S.
 
-![Ultrasonic Wiring Diagram](/src/assets/Kahuna/Day%201/images/image18.jpg)
+![Ultrasonic Wiring Diagram](/assets/Kahuna/Day%201/images/image18.jpg)
 
 ### 3. The Test Code (Distance Reader)
 Upload **1_UltrasonicTest.ino** to your Arduino. Once uploaded, open the **Serial Monitor** (magnifying glass icon in the top right) to see the distance measurements live!
@@ -182,7 +182,7 @@ Upload **1_UltrasonicTest.ino** to your Arduino. Once uploaded, open the **Seria
     * Move it closer to and farther from the sensor.
     * Observe the values displayed on the Serial Monitor.
     * Verify that the distance readings change accordingly as the object moves. 
-[Download 1_UltrasonicTest.ino](/src/assets/Kahuna/Day%201/1_UltrasonicTest.ino)
+[Download 1_UltrasonicTest.ino](/assets/Kahuna/Day%201/1_UltrasonicTest.ino)
 
 \`\`\`cpp:1_UltrasonicTest.ino
 const int trigPin = 8;
@@ -235,7 +235,7 @@ Now, let's combine movement with vision! We will mount the ultrasonic sensor on 
 *   **Ultrasonic sensor:** Trig (Pin 8), Echo (Pin 9).
 *   **Servo motor:** Signal wire to **Pin 6 - S**.
 
-[Download 2_MiniRadar.ino](/src/assets/Kahuna/Day%201/2_MiniRadar.ino)
+[Download 2_MiniRadar.ino](/assets/Kahuna/Day%201/2_MiniRadar.ino)
 
 \`\`\`cpp:2_MiniRadar.ino
 #include <Servo.h>
@@ -318,7 +318,7 @@ Ensure the servo motor’s signal wire is connected to **Pin 6**.
 ### 2. The Sentry Code
 Upload the **3_ServoUSBuzzer.ino** code and watch how the Arduino now manages three different components at once: moving the motor, reading the sensor, and triggering the alarm.
 
-[Download 3_ServoUSBuzzer.ino](/src/assets/Kahuna/Day%201/3_ServoUSBuzzer.ino)
+[Download 3_ServoUSBuzzer.ino](/assets/Kahuna/Day%201/3_ServoUSBuzzer.ino)
 
 \`\`\`cpp:3_ServoUSBuzzer.ino
 #include <Servo.h>
@@ -382,7 +382,7 @@ Fantastic! You have just built an automated security system. You now have a work
 ## What is Bluetooth?
 Bluetooth is a low-power, short-range wireless communication technology used to connect and exchange data between two or more electronic devices. It is widely used in various applications such as wireless headphones, smartphones, speakers, and other smart devices.
 
-![Bluetooth Module](/src/assets/Kahuna/Day%201/images/image11.png)
+![Bluetooth Module](/assets/Kahuna/Day%201/images/image11.png)
 
 ## Why is it needed for Otto?
 In this session, you will set up the HC-05 Bluetooth module and connect it to a mobile or web app. You will learn how to control a servo motor wirelessly. This is the basic setup needed to make Otto walk using your phone.
@@ -395,19 +395,19 @@ Before we can connect, we need to give the Bluetooth module a custom name and pa
 ### Step 1: Wiring and Entering AT (Attention) Mode
 1. Important: Turn off Nano by removing data cable before connecting the Bluetooth Module pins to Nano.
 2. Connect the necessary pins
-![Bluetooth Wiring Table](/src/assets/Kahuna/Day%201/images/bluetooth_wiring_table.png)
+![Bluetooth Wiring Table](/assets/Kahuna/Day%201/images/bluetooth_wiring_table.png)
 3. Connect your nano to your pc.
 4. The Bluetooth module will be blinking faster 
 
 
-![Wiring Diagram](/src/assets/Kahuna/Day%201/images/image22.png)
+![Wiring Diagram](/assets/Kahuna/Day%201/images/image22.png)
 
 
 
 ---
 
 ### Entering Bluetooth Module AT Mode using button press
-![AT Mode Button](/src/assets/Kahuna/Day%201/images/image16.png)
+![AT Mode Button](/assets/Kahuna/Day%201/images/image16.png)
 
 1.  Disconnect the power supply.
 2.  **Remove the red jumper wire from the 5V pin** of the Bluetooth module.
@@ -421,13 +421,13 @@ Before we can connect, we need to give the Bluetooth module a custom name and pa
 ### Step 2: The AT Mode Code
 Upload the **4_Bluetooth_AT_Mode.ino** file to your Arduino nano.
 
-[Download 4_Bluetooth_AT_Mode.ino](/src/assets/Kahuna/Day%201/4_Bluetooth_AT_Mode.ino)
+[Download 4_Bluetooth_AT_Mode.ino](/assets/Kahuna/Day%201/4_Bluetooth_AT_Mode.ino)
 
 ### Step 3: Sending the Commands
 1. In the Arduino IDE, go to Tools -> Arduino Serial Monitor.
 2. Set the baud rate at the bottom right to 9600 and select 'Both NL & CR'.
 
-![Serial Monitor Settings](/src/assets/Kahuna/Day%201/images/image17.png)
+![Serial Monitor Settings](/assets/Kahuna/Day%201/images/image17.png)
 
 #### Set Name
 To rename the device:
@@ -470,10 +470,10 @@ To rename the device:
 Enter the pin that you have set earlier when the bluetooth is in AT Mode.
 After the pairing is completed you can control it from the web.
 
-![Pairing Step 1](/src/assets/Kahuna/Day%201/images/image19.png)
-![Pairing Step 2](/src/assets/Kahuna/Day%201/images/image13.png)
-![Pairing Step 3](/src/assets/Kahuna/Day%201/images/image21.png)
-![Pairing Step 4](/src/assets/Kahuna/Day%201/images/image23.png)
+![Pairing Step 1](/assets/Kahuna/Day%201/images/image19.png)
+![Pairing Step 2](/assets/Kahuna/Day%201/images/image13.png)
+![Pairing Step 3](/assets/Kahuna/Day%201/images/image21.png)
+![Pairing Step 4](/assets/Kahuna/Day%201/images/image23.png)
 
 #### Quick Note: Buzzer Connection (Pin 13)
 * **Positive (+) pin** → Connect to **Signal (S) 13 pin** on Arduino
@@ -484,7 +484,7 @@ After the pairing is completed you can control it from the web.
 ### Part 4: Upload the code in nano
 Upload the code named **5_bluetooth_servo_buzzer.ino** to your Nano.
 
-[Download 5_bluetooth_servo_buzzer.ino](/src/assets/Kahuna/Day%201/5_bluetooth_servo_buzzer.ino)
+[Download 5_bluetooth_servo_buzzer.ino](/assets/Kahuna/Day%201/5_bluetooth_servo_buzzer.ino)
 
 ---
 
@@ -494,9 +494,9 @@ To control the servo and buzzer, we will use a custom web dashboard.
 1. Download the file given named **6_bluetooth.html**.
 2. Open it and you will see an interface in your browser.
 
-[Download 6_bluetooth.html](/src/assets/Kahuna/Day%201/6_bluetooth.html)
+[Download 6_bluetooth.html](/assets/Kahuna/Day%201/6_bluetooth.html)
 
-![Web Controller Interface](/src/assets/Kahuna/Day%201/images/image14.png)
+![Web Controller Interface](/assets/Kahuna/Day%201/images/image14.png)
 
 ---
 
@@ -598,14 +598,14 @@ If not centered, Otto may walk unevenly or fall.
 
 ### Phase 2: Upper Body - Adding the Arms
 
-![Torso Servo Installation](/src/assets/Kahuna/Day%202/images/image1.png)
+![Torso Servo Installation](/assets/Kahuna/Day%202/images/image1.png)
 
 #### Installing Torso Extension (Arms) Servos
 1. Take two servos (Pins 6 and 7).
 2. Upload the 7_calibration.ino file to center them (90°).
 3. Install the servos securely into the torso extension block (middle section).
 
-![Arm Assembly](/src/assets/Kahuna/Day%202/images/image2.png)
+![Arm Assembly](/assets/Kahuna/Day%202/images/image2.png)
 
 #### Attaching and Testing the Arms
 1. Attach the 3D-printed arms to the sides using screws.
@@ -616,7 +616,7 @@ If not centered, Otto may walk unevenly or fall.
 4. Observe the movement:
    * Arms move **up → center → down**.
 
-[Download 8_ArmsTest.ino](/src/assets/Kahuna/Day%201/8_ArmsTest.ino)
+[Download 8_ArmsTest.ino](/assets/Kahuna/Day%201/8_ArmsTest.ino)
 
 ---
 
@@ -625,23 +625,23 @@ If not centered, Otto may walk unevenly or fall.
 * Take the two servos connected to **Pins 2 and 3**.
 * These servos will act as Otto’s hips (leg movement).
 
-![Torso & Leg Servos Assembly](/src/assets/Kahuna/Day%202/images/image3.png)
+![Torso & Leg Servos Assembly](/assets/Kahuna/Day%202/images/image3.png)
 
 **Important Modification**
 * Take the white plastic servo horns (cross-shaped pieces).
 * Use wire cutters to trim the edges.
 * Make sure they fit properly into the slots in the 3D-printed torso block.
 
-![Trimming Servo Horns](/src/assets/Kahuna/Day%202/images/image4.png)
+![Trimming Servo Horns](/assets/Kahuna/Day%202/images/image4.png)
 
 Push the servos down into the torso. Using the provided screws (x4), secure the trimmed white horns into place.
 
-![Leg Assembly & Alignment](/src/assets/Kahuna/Day%202/images/image5.png)
+![Leg Assembly & Alignment](/assets/Kahuna/Day%202/images/image5.png)
 
 #### Step 2: The Feet
 1. Take the two servos connected to **Pins 4 and 5**.
 
-![Foot Assembly](/src/assets/Kahuna/Day%202/images/image6.png)
+![Foot Assembly](/assets/Kahuna/Day%202/images/image6.png)
 
 2. Push one servo into each 3D-printed foot piece.
 
@@ -692,7 +692,7 @@ Push the servos down into the torso. Using the provided screws (x4), secure the 
 ### Phase 6: Attach the Arms to your torso
 Upload the **10_Arms_Legs.ino** file to verify the movements of the feet, legs, and arms.
 
-[Download 10_Arms_Legs.ino](/src/assets/Kahuna/Day%201/10_Arms_Legs.ino)`
+[Download 10_Arms_Legs.ino](/assets/Kahuna/Day%201/10_Arms_Legs.ino)`
           },
           {
             id: "assembly-part2",
